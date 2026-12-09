@@ -18,7 +18,13 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 280
+
+
 def main() -> int:
+    if len(ENTRY) > MAX_CHARS:
+        print(f"error: entry is {len(ENTRY)} chars, over the {MAX_CHARS} limit", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
